@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ms" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASEAN Football Hub - Sports Hub Official</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & Oswald -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Video.js CSS -->
+    <link href="https://vjs.zencdn.net/8.10.0/video-js.css" rel="stylesheet" />
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        asean: {
+                            green: '#10b981',
+                            emerald: '#059669',
+                            lime: '#84cc16',
+                            yellow: '#eab308',
+                            gold: '#facc15',
+                            dark: '#06140e',
+                            card: '#0c2118',
+                            border: '#163829'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for Channel List */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06140e;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #163829;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #84cc16;
+        }
+
+        /* Video.js Custom Theme Styling (Green to Yellow) */
+        .video-js .vjs-big-play-button {
+            background: linear-gradient(135deg, #10b981 0%, #eab308 100%) !important;
+            border: none !important;
+            border-radius: 9999px !important;
+            width: 70px !important;
+            height: 70px !important;
+            line-height: 70px !important;
+            margin-left: -35px !important;
+            margin-top: -35px !important;
+            box-shadow: 0 0 25px rgba(132, 204, 22, 0.5) !important;
+            transition: transform 0.2s ease !important;
+        }
+        .video-js:hover .vjs-big-play-button {
+            transform: scale(1.1);
+        }
+        .video-js .vjs-play-progress,
+        .video-js .vjs-volume-level {
+            background: linear-gradient(90deg, #10b981, #eab308) !important;
+        }
+        .video-js .vjs-control-bar {
+            background: rgba(6, 20, 14, 0.85) !important;
+            backdrop-filter: blur(8px);
+        }
+
+        /* Gradient Text & Borders */
+        .asean-gradient-bg {
+            background: linear-gradient(135deg, #059669 0%, #65a30d 50%, #eab308 100%);
+        }
+        .asean-gradient-text {
+            background: linear-gradient(90deg, #34d399 0%, #bef264 50%, #facc15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .active-channel {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.22) 0%, rgba(234, 179, 8, 0.15) 100%);
+            border-color: #84cc16 !important;
+        }
+    </style>
+</head>
+<body class="bg-asean-dark text-gray-100 min-h-screen flex flex-col selection:bg-lime-500 selection:text-black">
+
+    <!-- Top Accent Bar -->
+    <div class="h-1.5 w-full asean-gradient-bg"></div>
+
+    <!-- Header -->
+    <header class="bg-asean-card/90 backdrop-blur-md border-b border-asean-border sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <!-- Brand Logo & Title -->
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl asean-gradient-bg p-0.5 shadow-lg shadow-lime-500/20 flex-shrink-0">
+                    <div class="w-full h-full bg-asean-dark rounded-[10px] flex items-center justify-center">
+                        <!-- Custom Football / Trophy SVG -->
+                        <svg class="w-6 h-6 text-lime-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polygon points="12 6 15.5 9.5 14 14 10 14 8.5 9.5 12 6"/>
+                            <line x1="12" y1="2" x2="12" y2="6"/>
+                            <line x1="21.5" y1="9" x2="15.5" y2="9.5"/>
+                            <line x1="18" y1="20" x2="14" y2="14"/>
+                            <line x1="6" y1="20" x2="10" y2="14"/>
+                            <line x1="2.5" y1="9" x2="8.5" y2="9.5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="font-display text-xl sm:text-2xl font-bold tracking-wide uppercase asean-gradient-text">
+                            ASEAN Football Hub
+                        </h1>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-yellow-500/20 text-yellow-300 border border-yellow-500/30">
+                            by Sports Hub Official
+                        </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-emerald-200/75">
+                        Dedicated to AFC competitions and Asian football leagues.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Live Status Badge -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-700/50 text-xs font-medium text-emerald-300">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-lime-500"></span>
+                    </span>
+                    <span>13 Saluran Sedia</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- Notification Banner (Replaces alert) -->
+        <div id="statusBanner" class="hidden mb-4 px-4 py-3 rounded-xl bg-yellow-500/15 border border-yellow-500/40 text-yellow-200 text-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-yellow-400 flex-shrink-0"></i>
+                <span id="statusBannerText">Memuatkan saluran...</span>
+            </div>
+            <button onclick="hideBanner()" class="text-yellow-300 hover:text-white p-1">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+        <!-- Player & Playlist Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- Left Column: Video.js Player (8 cols on desktop) -->
+            <div class="lg:col-span-8 flex flex-col gap-4">
+                <!-- Video Container -->
+                <div class="rounded-2xl overflow-hidden bg-black border-2 border-asean-border shadow-2xl shadow-emerald-950/60 relative group">
+                    <div class="aspect-video w-full bg-black">
+                        <video
+                            id="asean-player"
+                            class="video-js vjs-default-skin vjs-big-play-centered w-full h-full"
+                            controls
+                            preload="auto"
+                            playsinline
+                            crossorigin="anonymous">
+                        </video>
+                    </div>
+                </div>
+
+                <!-- Now Playing Info Card -->
+                <div class="bg-asean-card border border-asean-border rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start sm:items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500/20 to-yellow-500/20 border border-lime-500/30 flex items-center justify-center flex-shrink-0 text-2xl">
+                            📺
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-lime-500 text-black">
+                                    Sedang Ditonton
+                                </span>
+                                <span id="currentCategory" class="text-xs text-yellow-400 font-medium">
+                                    AFC & Asian Sports
+                                </span>
+                            </div>
+                            <h2 id="currentChannelTitle" class="text-lg sm:text-xl font-bold text-white">
+                                DD Sports
+                            </h2>
+                            <p id="currentStreamStatus" class="text-xs text-emerald-300/70 mt-0.5 truncate max-w-md sm:max-w-lg">
+                                Strim HLS Langsung • Klik Play jika video tidak bermula secara automatik
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Controls -->
+                    <div class="flex items-center gap-2 self-end sm:self-center">
+                        <button onclick="reloadCurrentStream()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-900/50 hover:bg-emerald-800/70 text-emerald-200 border border-emerald-700/50 text-xs font-semibold transition cursor-pointer">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>Muat Semula</span>
+                        </button>
+                        <button onclick="playNextChannel()" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl asean-gradient-bg text-black font-bold text-xs shadow-md hover:opacity-90 transition cursor-pointer">
+                            <span>Seterusnya</span>
+                            <i data-lucide="skip-forward" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Match / Competition Tags -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-asean-card/70 border border-asean-border rounded-xl p-3 flex items-center gap-2.5">
+                        <span class="text-lg">🏆</span>
+                        <div>
+                            <p class="text-xs font-bold text-lime-400">AFC Champions</p>
+                            <p class="text-[11px] text-gray-400">Elite & Two</p>
+                        </div>
+                    </div>
+                    <div class="bg-asean-card/70 border border-asean-border rounded-xl p-3 flex items-center gap-2.5">
+                        <span class="text-lg">⚽</span>
+                        <div>
+                            <p class="text-xs font-bold text-yellow-400">ASEAN Cup</p>
+                            <p class="text-[11px] text-gray-400">Shopee & Mitsubishi</p>
+                        </div>
+                    </div>
+                    <div class="bg-asean-card/70 border border-asean-border rounded-xl p-3 flex items-center gap-2.5">
+                        <span class="text-lg">🌏</span>
+                        <div>
+                            <p class="text-xs font-bold text-emerald-400">Asian Qualifiers</p>
+                            <p class="text-[11px] text-gray-400">Road to World Cup</p>
+                        </div>
+                    </div>
+                    <div class="bg-asean-card/70 border border-asean-border rounded-xl p-3 flex items-center gap-2.5">
+                        <span class="text-lg">📡</span>
+                        <div>
+                            <p class="text-xs font-bold text-lime-300">Multi-Server</p>
+                            <p class="text-[11px] text-gray-400">HLS Adaptive</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Channel Playlist (4 cols on desktop) -->
+            <div class="lg:col-span-4 bg-asean-card border border-asean-border rounded-2xl overflow-hidden flex flex-col shadow-xl">
+                <!-- Playlist Header & Search -->
+                <div class="p-4 border-b border-asean-border bg-gradient-to-r from-emerald-950/90 to-yellow-950/30">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="tv" class="w-4 h-4 text-yellow-400"></i>
+                            <h3 class="font-display font-bold uppercase tracking-wider text-base text-white">
+                                Senarai Saluran
+                            </h3>
+                        </div>
+                        <span id="channelCountBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            13 Saluran
+                        </span>
+                    </div>
+
+                    <!-- Search Filter Input -->
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-emerald-400/70 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="channelSearch" 
+                            placeholder="Cari saluran (cth: beIN, IRIB, ESPN)..." 
+                            class="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-asean-dark/90 border border-asean-border text-white placeholder-gray-400 focus:outline-none focus:border-lime-400 transition"
+                        />
+                    </div>
+                </div>
+
+                <!-- Scrollable Channel List -->
+                <div id="channelListContainer" class="p-2.5 space-y-2 max-h-[520px] overflow-y-auto">
+                    <!-- Channels injected via JS -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto border-t border-asean-border bg-asean-card/60 py-5 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-emerald-200/60">
+            <p class="font-medium">
+                &copy; 2026 <span class="text-lime-400 font-semibold">ASEAN Football Hub</span> by <span class="text-yellow-400 font-semibold">Sports Hub Official</span>.
+            </p>
+            <p>Dedicated to AFC competitions and Asian football leagues.</p>
+        </div>
+    </footer>
+
+    <!-- Video.js Script (Includes VHS/HLS support built-in in v8) -->
+    <script src="https://vjs.zencdn.net/8.10.0/video.min.js"></script>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Channel Data Array
+        const channels = [
+            {
+                id: 1,
+                name: "DD Sports",
+                region: "India / AFC",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://cdn.pishow.tv/ott/live/1161/master.m3u8"
+            },
+            {
+                id: 2,
+                name: "ESPN4 Brazil",
+                region: "International Football",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://cdn-sp1.satlabscloud.com.br/ESPN4_HD/index.m3u8?token=RGnYBgq1dxRk5Eur690t0mpVo01rfWpPLxrMx"
+            },
+            {
+                id: 3,
+                name: "Futbol TV",
+                region: "Uzbekistan / Central Asia",
+                url: "https://stream3.cinerama.uz/1010/index.m3u8"
+            },
+            {
+                id: 4,
+                name: "beIN SPORTS 1 Arabia",
+                region: "MENA / AFC Champions",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://balance.footballii.ir/hls2/bein1.m3u8"
+            },
+            {
+                id: 5,
+                name: "beIN SPORTS 1 Arabia (Server 2)",
+                region: "MENA / Backup Server",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://edge22.776740.ir.cdn.ir/hls2/bein1.m3u8"
+            },
+            {
+                id: 6,
+                name: "Jordan TV Sport",
+                region: "Jordan / West Asia",
+                url: "https://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8"
+            },
+            {
+                id: 7,
+                name: "Bahrain Sport 1",
+                region: "Bahrain / Gulf Cup",
+                url: "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8"
+            },
+            {
+                id: 8,
+                name: "KTV Sport",
+                region: "Kuwait / West Asia",
+                url: "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8"
+            },
+            {
+                id: 9,
+                name: "Al Iraqiya Sport",
+                region: "Iraq / AFC Competitions",
+                url: "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"
+            },
+            {
+                id: 10,
+                name: "IRIB TV3",
+                region: "Iran / Asian Football",
+                url: "https://edge22.776740.ir.cdn.ir/hls2/tv3.m3u8"
+            },
+            {
+                id: 11,
+                name: "IRIB TV3 (Server 2)",
+                region: "Iran / Backup Server",
+                url: "https://edge22.776740.ir.cdn.ir/hls2/tv3test.m3u8"
+            },
+            {
+                id: 12,
+                name: "IRIB Varzesh",
+                region: "Iran / Sports Network",
+                url: "https://edge22.776740.ir.cdn.ir/hls2/varzeshtest.m3u8"
+            },
+            {
+                id: 13,
+                name: "Alwan Arriyadiyya 1",
+                region: "Arab Sports",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://183.giatvcdn.com/giatv/giatv-yusfstoreavasport/yusfstoreavasport/chunks.m3u8"
+            }
+        ];
+
+        let currentChannelIndex = 0;
+        let player;
+
+        // Show custom notification banner
+        function showBanner(msg) {
+            const banner = document.getElementById('statusBanner');
+            const text = document.getElementById('statusBannerText');
+            text.textContent = msg;
+            banner.classList.remove('hidden');
+        }
+
+        function hideBanner() {
+            document.getElementById('statusBanner').classList.add('hidden');
+        }
+
+        // Render Channel List
+        function renderChannelList(filterText = "") {
+            const container = document.getElementById('channelListContainer');
+            const countBadge = document.getElementById('channelCountBadge');
+            container.innerHTML = "";
+
+            const filtered = channels.filter(ch => 
+                ch.name.toLowerCase().includes(filterText.toLowerCase()) ||
+                ch.region.toLowerCase().includes(filterText.toLowerCase())
+            );
+
+            countBadge.textContent = `${filtered.length} Saluran`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 px-4 text-gray-400 text-xs">
+                        Tiada saluran ditemui untuk "<span class="text-yellow-400">${filterText}</span>".
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((channel) => {
+                const realIndex = channels.findIndex(c => c.id === channel.id);
+                const isActive = realIndex === currentChannelIndex;
+
+                const btn = document.createElement('button');
+                btn.type = "button";
+                btn.onclick = () => selectChannel(realIndex);
+                btn.className = `w-full text-left p-3 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 cursor-pointer group ${
+                    isActive 
+                    ? 'active-channel shadow-md shadow-lime-500/10' 
+                    : 'bg-asean-dark/60 border-asean-border/80 hover:border-emerald-500/60 hover:bg-emerald-950/40'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-lg flex items-center justify-center text-base flex-shrink-0 transition-transform group-hover:scale-105 ${
+                            isActive 
+                            ? 'asean-gradient-bg text-black font-bold shadow-sm' 
+                            : 'bg-asean-card border border-asean-border text-gray-300'
+                        }">
+                            ${isActive ? '▶' : '📺'}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm font-semibold truncate ${isActive ? 'text-yellow-300' : 'text-gray-100 group-hover:text-lime-300'}">
+                                ${channel.name}
+                            </p>
+                            <p class="text-[11px] text-emerald-300/60 truncate">
+                                ${channel.region}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0">
+                        ${isActive 
+                            ? `<span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-lime-400/20 text-lime-300 border border-lime-400/40">LIVE</span>`
+                            : `<span class="text-[11px] font-mono text-gray-500 group-hover:text-emerald-400">#${String(channel.id).padStart(2, '0')}</span>`
+                        }
+                    </div>
+                `;
+
+                container.appendChild(btn);
+            });
+        }
+
+        // Load & Play Channel
+        function selectChannel(index) {
+            if (index < 0 || index >= channels.length) return;
+            currentChannelIndex = index;
+            const channel = channels[index];
+
+            hideBanner();
+
+            // Update UI labels
+            document.getElementById('currentChannelTitle').textContent = channel.name;
+            document.getElementById('currentCategory').textContent = channel.region;
+            document.getElementById('currentStreamStatus').textContent = `Menyambung ke strim ${channel.name}...`;
+
+            // Update Video.js source
+            if (player) {
+                player.src({
+                    src: channel.url,
+                    type: 'application/x-mpegURL'
+                });
+                
+                const playPromise = player.play();
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        document.getElementById('currentStreamStatus').textContent = `Siaran Langsung • ${channel.name}`;
+                    }).catch(() => {
+                        document.getElementById('currentStreamStatus').textContent = `Sedia dimainkan • Tekan butang Play pada pemain`;
+                    });
+                }
+            }
+
+            // Re-render list to highlight active item
+            const currentSearch = document.getElementById('channelSearch').value;
+            renderChannelList(currentSearch);
+        }
+
+        // Reload current channel
+        function reloadCurrentStream() {
+            selectChannel(currentChannelIndex);
+        }
+
+        // Next channel button
+        function playNextChannel() {
+            const nextIndex = (currentChannelIndex + 1) % channels.length;
+            selectChannel(nextIndex);
+        }
+
+        // Initialize Player on Window Load
+        window.addEventListener('DOMContentLoaded', () => {
+            player = videojs('asean-player', {
+                fluid: true,
+                responsive: true,
+                liveui: true,
+                html5: {
+                    vhs: {
+                        overrideNative: true,
+                        enableLowInitialPlaylist: true
+                    },
+                    nativeAudioTracks: false,
+                    nativeVideoTracks: false
+                }
+            });
+
+            // Handle stream errors gracefully
+            player.on('error', function() {
+                const ch = channels[currentChannelIndex];
+                showBanner(`Strim "${ch.name}" mungkin disekat oleh CORS atau sedang luar talian. Cuba tukar ke Server 2 atau saluran lain.`);
+                document.getElementById('currentStreamStatus').textContent = `Ralat sambungan strim pada ${ch.name}`;
+            });
+
+            player.on('playing', function() {
+                hideBanner();
+                const ch = channels[currentChannelIndex];
+                document.getElementById('currentStreamStatus').textContent = `Siaran Langsung (HLS) • ${ch.name}`;
+            });
+
+            // Search input listener
+            document.getElementById('channelSearch').addEventListener('input', (e) => {
+                renderChannelList(e.target.value);
+            });
+
+            // Render initial playlist and load first channel
+            renderChannelList();
+            selectChannel(0);
+        });
+    </script>
+</body>
+</html>
